@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost & Found Campus Hub</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <!--
+    data.js is written by C++ after every add/update.
+    It contains: lostItems[], foundItems[], matches[], stats{}
+  -->
+    <script src="data.js"></script>
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">🏫</div>
+        <div>
+          <h1>Lost &amp; Found Campus Hub</h1>
+          <p>University Management System &mdash; C++ OOP + HTML/CSS/JS</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== STATS BAR ===== -->
+    <div class="stats-bar" id="statsBar">
+      <!-- filled by script.js -->
+    </div>
+
+    <!-- ===== TABS ===== -->
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('matches')">
+        🔍 Matches
+      </button>
+      <button class="tab" onclick="showTab('lost')">📵 Lost Items</button>
+      <button class="tab" onclick="showTab('found')">📌 Found Items</button>
+      <button class="tab" onclick="showTab('dashboard')">📊 Dashboard</button>
+    </div>
+
+    <!-- ===== MAIN ===== -->
+    <main>
+      <div id="matches" class="tab-content active"></div>
+      <div id="lost" class="tab-content"></div>
+      <div id="found" class="tab-content"></div>
+      <div id="dashboard" class="tab-content"></div>
+    </main>
+
+    <footer>
+      &copy; 2024 Lost &amp; Found Campus Hub &mdash; Backend: C++ OOP &mdash;
+      Frontend: HTML / CSS / JS
+    </footer>
+
+    <!-- script.js reads data.js variables and renders everything -->
+    <script src="script.js"></script>
+  </body>
+</html>

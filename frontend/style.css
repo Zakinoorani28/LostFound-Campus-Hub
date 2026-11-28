@@ -1,0 +1,364 @@
+/*
+   Lost & Found Campus Hub — style.css
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+header {
+  background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+  border-bottom: 2px solid #21262d;
+  padding: 20px 32px;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.logo {
+  font-size: 2.4rem;
+}
+header h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #58a6ff;
+}
+header p {
+  font-size: 0.85rem;
+  color: #8b949e;
+  margin-top: 3px;
+}
+
+/* ===== Stats Bar ===== */
+.stats-bar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 32px;
+  background: #161b22;
+  border-bottom: 1px solid #21262d;
+  max-width: 100%;
+}
+.stat-card {
+  background: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 12px 22px;
+  text-align: center;
+  min-width: 100px;
+  cursor: default;
+  transition: transform 0.15s;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+.stat-num {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.stat-lbl {
+  font-size: 0.7rem;
+  color: #8b949e;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.c-blue {
+  color: #58a6ff;
+}
+.c-red {
+  color: #f85149;
+}
+.c-green {
+  color: #3fb950;
+}
+.c-yellow {
+  color: #d29922;
+}
+.c-purple {
+  color: #bc8cff;
+}
+
+/* ===== Tabs ===== */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 16px 32px 0;
+  background: #0d1117;
+  border-bottom: 1px solid #21262d;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.tab {
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: none;
+  color: #8b949e;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.15s;
+}
+.tab:hover {
+  color: #c9d1d9;
+  background: #161b22;
+}
+.tab.active {
+  background: #161b22;
+  color: #58a6ff;
+  border-color: #21262d;
+}
+
+/* ===== Main Content ===== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+}
+
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* ===== Section Title ===== */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #8b949e;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #21262d;
+}
+.section-title span {
+  color: #58a6ff;
+}
+
+/* ===== Card Grid ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+/* ===== Item Card ===== */
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 18px;
+  position: relative;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #58a6ff55;
+  box-shadow: 0 6px 24px rgba(88, 166, 255, 0.08);
+}
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 28px 0 12px;
+  color: #e6edf3;
+}
+.card p {
+  font-size: 0.84rem;
+  color: #8b949e;
+  margin: 5px 0;
+  line-height: 1.5;
+}
+.card p b {
+  color: #c9d1d9;
+}
+
+/* ===== Type Badge (top-right corner) ===== */
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.badge-lost {
+  background: #3d1a1a;
+  color: #f85149;
+  border: 1px solid #6e1e1e;
+}
+.badge-found {
+  background: #0d2e1a;
+  color: #3fb950;
+  border: 1px solid #1a5e34;
+}
+
+/* ===== Status Tags ===== */
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+.tag-green {
+  background: #0d2e1a;
+  color: #3fb950;
+  border: 1px solid #1a5e34;
+}
+.tag-red {
+  background: #3d1a1a;
+  color: #f85149;
+  border: 1px solid #6e1e1e;
+}
+.tag-yellow {
+  background: #2d2008;
+  color: #d29922;
+  border: 1px solid #5a3e08;
+}
+.tag-blue {
+  background: #0d1f38;
+  color: #58a6ff;
+  border: 1px solid #1a4080;
+}
+
+/* ===== Match Blocks ===== */
+.match-block {
+  border-radius: 12px;
+  padding: 18px;
+  border: 2px solid;
+  margin-bottom: 16px;
+}
+.match-strong {
+  border-color: #3fb950;
+  background: #0d2e1a55;
+}
+.match-possible {
+  border-color: #d29922;
+  background: #2d200855;
+}
+
+.match-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.match-strong .match-label {
+  color: #3fb950;
+}
+.match-possible .match-label {
+  color: #d29922;
+}
+
+.match-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.match-side {
+  flex: 1;
+  min-width: 170px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 12px;
+}
+.match-side h4 {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.match-side p {
+  font-size: 0.8rem;
+  color: #8b949e;
+  margin: 3px 0;
+}
+.match-side p b {
+  color: #c9d1d9;
+}
+.lost-side h4 {
+  color: #f85149;
+}
+.found-side h4 {
+  color: #3fb950;
+}
+.match-arrow {
+  font-size: 1.5rem;
+  color: #58a6ff;
+  padding-top: 28px;
+}
+
+/* ===== Dashboard ===== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.dash-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+}
+.dash-card .big-num {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.dash-card .big-lbl {
+  font-size: 0.8rem;
+  color: #8b949e;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== Empty State ===== */
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: #484f58;
+  font-size: 1rem;
+}
+.empty .emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #484f58;
+  font-size: 0.78rem;
+  border-top: 1px solid #21262d;
+}
