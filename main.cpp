@@ -1,6 +1,8 @@
 //  Lost & Found Campus Hub
+//  main.cpp  — Single-file C++ OOP backend
+//
 //  OOP Concepts: Classes, Inheritance, Encapsulation,
-//  Constructors, Polymorphism, Vectors, File I/O
+//                Constructors, Polymorphism, Vectors, File I/O
 
 #include <iostream>
 #include <fstream>
@@ -24,7 +26,6 @@ protected:
     string contact;
 
 public:
-    // Parameterized Constructor
     Item(int id, const string& cat, const string& loc,
          const string& date, const string& desc,
          const string& name, const string& contact)
@@ -33,7 +34,6 @@ public:
 
     virtual ~Item() {}
 
-    // --- Getters (Encapsulation) ---
     int    getId()           const { return id; }
     string getCategory()     const { return category; }
     string getLocation()     const { return location; }
@@ -42,7 +42,6 @@ public:
     string getReporterName() const { return reporterName; }
     string getContact()      const { return contact; }
 
-    // Pure virtual — forces subclasses to implement (Polymorphism)
     virtual string getType()       const = 0;
     virtual string getStatusText() const = 0;
 
@@ -57,10 +56,10 @@ public:
     }
 };
 
-//  DERIVED CLASS: LostItem  (Inheritance)
+//  DERIVED CLASS: LostItem (Inheritance)
 class LostItem : public Item {
 private:
-    bool isRecovered;   // Encapsulation — private state
+    bool isRecovered;
 
 public:
     LostItem(int id, const string& cat, const string& loc,
@@ -69,7 +68,6 @@ public:
         : Item(id, cat, loc, date, desc, name, contact),
           isRecovered(false) {}
 
-    // Overriding virtual methods (Polymorphism)
     string getType()       const override { return "LOST"; }
     string getStatusText() const override {
         return isRecovered ? "Recovered" : "Still Missing";
@@ -84,10 +82,10 @@ public:
     }
 };
 
-//  DERIVED CLASS: FoundItem  (Inheritance)
+//  DERIVED CLASS: FoundItem (Inheritance)
 class FoundItem : public Item {
 private:
-    bool isHandedToAdmin;   // Encapsulation
+    bool isHandedToAdmin;
     bool isReturned;
 
 public:
@@ -115,7 +113,7 @@ public:
     }
 };
 
-//  MATCH RESULT — holds a lost+found pair with strength
+//  MATCH RESULT STRUCT
 struct MatchResult {
     int    lostId;
     int    foundId;
@@ -129,25 +127,24 @@ private:
     vector<FoundItem> foundItems;
     int               nextId;
 
-    // Helper: lowercase for case-insensitive compare
     string toLower(const string& s) const {
         string r = s;
         for (char& c : r) c = (char)tolower((unsigned char)c);
         return r;
     }
 
-    // Helper: escape single quotes for JS strings
     string jsEscape(const string& s) const {
         string r;
         for (char c : s) {
             if (c == '\'') r += "\\'";
             else if (c == '\\') r += "\\\\";
+            else if (c == '\n') r += " ";
+            else if (c == '\r') continue;
             else r += c;
         }
         return r;
     }
 
-    // Helper: prompt non-empty input
     string prompt(const string& label) const {
         string val;
         while (true) {
@@ -160,7 +157,6 @@ private:
     }
 
 public:
-    // Constructor
     LostFoundSystem() : nextId(1) {}
 
     // ---- CRUD ----
@@ -173,8 +169,12 @@ public:
         string name = prompt("Your Name");
         string cont = prompt("Your Contact (phone/email)");
 
-        lostItems.emplace_back(nextId++, cat, loc, date, desc, name, cont);
-        cout << "\n  [OK] Lost item saved. ID = " << (nextId - 1) << "\n";
+        int assignedId = nextId++;
+        lostItems.emplace_back(assignedId, cat, loc, date, desc, name, cont);
+        cout << "\n  [OK] Lost item saved. ID = " << assignedId << "\n";
+
+        // Save immediately to local data.txt and update data.js
+        saveToFile();
         writeDataJS();
     }
 
@@ -187,8 +187,12 @@ public:
         string name = prompt("Your Name");
         string cont = prompt("Your Contact (phone/email)");
 
-        foundItems.emplace_back(nextId++, cat, loc, date, desc, name, cont);
-        cout << "\n  [OK] Found item saved. ID = " << (nextId - 1) << "\n";
+        int assignedId = nextId++;
+        foundItems.emplace_back(assignedId, cat, loc, date, desc, name, cont);
+        cout << "\n  [OK] Found item saved. ID = " << assignedId << "\n";
+
+        // Save immediately to local data.txt and update data.js
+        saveToFile();
         writeDataJS();
     }
 
@@ -211,7 +215,6 @@ public:
                     results.push_back({ l.getId(), f.getId(), "Possible" });
             }
         }
-        // Sort: Strong first
         sort(results.begin(), results.end(), [](const MatchResult& a, const MatchResult& b) {
             return a.strength > b.strength;
         });
@@ -229,6 +232,7 @@ public:
                 fi.setIsReturned(true);
                 fi.setIsHandedToAdmin(true);
                 cout << "  [OK] Found Item #" << id << " marked as returned.\n";
+
                 // Auto-mark matching lost items
                 for (LostItem& li : lostItems) {
                     if (!li.getIsRecovered() &&
@@ -252,125 +256,27 @@ public:
             }
         }
         if (!found) cout << "  [!] No item with ID " << id << ".\n";
+
+        saveToFile();
         writeDataJS();
     }
 
-        //  KEY METHOD: writeDataJS()
-    //  C++ writes all data as JS variables — browser reads them
-        void writeDataJS() const {
-        // Create frontend folder if not exists
-        system("if not exist frontend mkdir frontend");
-
-        ofstream file("frontend\\data.js");
-        if (!file.is_open()) {
-            cout << "  [!] Could not write frontend/data.js\n";
-            return;
-        }
-
-        // --- lostItems array ---
-        file << "// Auto-generated by C++ Lost & Found Campus Hub\n";
-        file << "// Do not edit manually — C++ rewrites this file\n\n";
-
-        file << "const lostItems = [\n";
-        for (const LostItem& li : lostItems) {
-            file << "  {\n"
-                 << "    id: "          << li.getId()                        << ",\n"
-                 << "    category: '"   << jsEscape(li.getCategory())        << "',\n"
-                 << "    location: '"   << jsEscape(li.getLocation())        << "',\n"
-                 << "    date: '"       << jsEscape(li.getDate())            << "',\n"
-                 << "    description: '"<< jsEscape(li.getDescription())     << "',\n"
-                 << "    reporter: '"   << jsEscape(li.getReporterName())    << "',\n"
-                 << "    contact: '"    << jsEscape(li.getContact())         << "',\n"
-                 << "    isRecovered: " << (li.getIsRecovered() ? "true" : "false") << "\n"
-                 << "  },\n";
-        }
-        file << "];\n\n";
-
-        // --- foundItems array ---
-        file << "const foundItems = [\n";
-        for (const FoundItem& fi : foundItems) {
-            file << "  {\n"
-                 << "    id: "             << fi.getId()                           << ",\n"
-                 << "    category: '"      << jsEscape(fi.getCategory())           << "',\n"
-                 << "    location: '"      << jsEscape(fi.getLocation())           << "',\n"
-                 << "    date: '"          << jsEscape(fi.getDate())               << "',\n"
-                 << "    description: '"   << jsEscape(fi.getDescription())        << "',\n"
-                 << "    reporter: '"      << jsEscape(fi.getReporterName())       << "',\n"
-                 << "    contact: '"       << jsEscape(fi.getContact())            << "',\n"
-                 << "    isHandedToAdmin: "<< (fi.getIsHandedToAdmin() ? "true" : "false") << ",\n"
-                 << "    isReturned: "     << (fi.getIsReturned()      ? "true" : "false") << "\n"
-                 << "  },\n";
-        }
-        file << "];\n\n";
-
-        // --- Stats ---
-        int recovered = 0; for (const LostItem& li  : lostItems)  if (li.getIsRecovered()) recovered++;
-        int returned  = 0; for (const FoundItem& fi : foundItems)  if (fi.getIsReturned())  returned++;
-        auto matches  = findMatches();
-
-        file << "const stats = {\n"
-             << "  totalLost:   " << lostItems.size()  << ",\n"
-             << "  totalFound:  " << foundItems.size() << ",\n"
-             << "  recovered:   " << recovered         << ",\n"
-             << "  returned:    " << returned          << ",\n"
-             << "  matchCount:  " << matches.size()    << "\n"
-             << "};\n\n";
-
-        // --- Matches array (pre-computed by C++) ---
-        file << "const matches = [\n";
-        for (const MatchResult& m : matches) {
-            // Find the actual items
-            const LostItem*  lp = nullptr;
-            const FoundItem* fp = nullptr;
-            for (const LostItem&  li : lostItems)  if (li.getId() == m.lostId)  lp = &li;
-            for (const FoundItem& fi : foundItems)  if (fi.getId() == m.foundId) fp = &fi;
-            if (!lp || !fp) continue;
-
-            file << "  {\n"
-                 << "    strength: '"      << m.strength                         << "',\n"
-                 << "    lostId: "         << m.lostId                           << ",\n"
-                 << "    foundId: "        << m.foundId                          << ",\n"
-                 << "    category: '"      << jsEscape(lp->getCategory())        << "',\n"
-                 << "    lostLocation: '"  << jsEscape(lp->getLocation())        << "',\n"
-                 << "    foundLocation: '" << jsEscape(fp->getLocation())        << "',\n"
-                 << "    lostReporter: '"  << jsEscape(lp->getReporterName())    << "',\n"
-                 << "    foundReporter: '" << jsEscape(fp->getReporterName())    << "',\n"
-                 << "    lostContact: '"   << jsEscape(lp->getContact())         << "',\n"
-                 << "    foundContact: '"  << jsEscape(fp->getContact())         << "',\n"
-                 << "    lostDesc: '"      << jsEscape(lp->getDescription())     << "',\n"
-                 << "    foundDesc: '"     << jsEscape(fp->getDescription())     << "',\n"
-                 << "    lostDate: '"      << jsEscape(lp->getDate())            << "',\n"
-                 << "    foundDate: '"     << jsEscape(fp->getDate())            << "'\n"
-                 << "  },\n";
-        }
-        file << "];\n";
-        file.close();
-    }
-
-    // ---- Open browser ----
-    void openBrowser() const {
-        writeDataJS();
-        cout << "  Opening dashboard in browser...\n";
-        system("start frontend\\index.html");
-    }
-
-    // ---- File Persistence ----
+    // ---- PERSISTENCE TO DISK (data.txt) ----
     void saveToFile() const {
         ofstream f("data.txt");
-        if (!f) { cout << "  [!] Cannot save.\n"; return; }
+        if (!f) return;
         for (const LostItem& li : lostItems)
             f << "LOST|" << li.getId() << "|" << li.getCategory() << "|"
               << li.getLocation() << "|" << li.getDate() << "|"
               << li.getDescription() << "|" << li.getReporterName() << "|"
-              << li.getContact() << "|" << li.getIsRecovered() << "\n";
+              << li.getContact() << "|" << (li.getIsRecovered() ? "1" : "0") << "\n";
         for (const FoundItem& fi : foundItems)
             f << "FOUND|" << fi.getId() << "|" << fi.getCategory() << "|"
               << fi.getLocation() << "|" << fi.getDate() << "|"
               << fi.getDescription() << "|" << fi.getReporterName() << "|"
-              << fi.getContact() << "|" << fi.getIsHandedToAdmin() << "|"
-              << fi.getIsReturned() << "\n";
+              << fi.getContact() << "|" << (fi.getIsHandedToAdmin() ? "1" : "0") << "|"
+              << (fi.getIsReturned() ? "1" : "0") << "\n";
         f.close();
-        cout << "  [OK] Saved to data.txt\n";
     }
 
     void loadFromFile() {
@@ -401,8 +307,102 @@ public:
             }
         }
         f.close();
-        cout << "  [OK] Data loaded from data.txt\n";
         writeDataJS();
+    }
+
+
+    //  EXPORT TO UI: writeDataJS()
+
+    void writeDataJS() const {
+        system("if not exist frontend mkdir frontend");
+
+        ofstream file("frontend\\data.js");
+        if (!file.is_open()) return;
+
+        file << "// Auto-generated by C++ Lost & Found Campus Hub\n";
+        file << "// Synchronized with local data.txt\n\n";
+
+        // --- lostItems ---
+        file << "const lostItems = [\n";
+        for (const LostItem& li : lostItems) {
+            file << "  {\n"
+                 << "    id: "          << li.getId()                        << ",\n"
+                 << "    category: '"   << jsEscape(li.getCategory())        << "',\n"
+                 << "    location: '"   << jsEscape(li.getLocation())        << "',\n"
+                 << "    date: '"       << jsEscape(li.getDate())            << "',\n"
+                 << "    description: '"<< jsEscape(li.getDescription())     << "',\n"
+                 << "    reporter: '"   << jsEscape(li.getReporterName())    << "',\n"
+                 << "    contact: '"    << jsEscape(li.getContact())         << "',\n"
+                 << "    isRecovered: " << (li.getIsRecovered() ? "true" : "false") << "\n"
+                 << "  },\n";
+        }
+        file << "];\n\n";
+
+        // --- foundItems ---
+        file << "const foundItems = [\n";
+        for (const FoundItem& fi : foundItems) {
+            file << "  {\n"
+                 << "    id: "             << fi.getId()                           << ",\n"
+                 << "    category: '"      << jsEscape(fi.getCategory())           << "',\n"
+                 << "    location: '"      << jsEscape(fi.getLocation())           << "',\n"
+                 << "    date: '"          << jsEscape(fi.getDate())               << "',\n"
+                 << "    description: '"   << jsEscape(fi.getDescription())        << "',\n"
+                 << "    reporter: '"      << jsEscape(fi.getReporterName())       << "',\n"
+                 << "    contact: '"       << jsEscape(fi.getContact())            << "',\n"
+                 << "    isHandedToAdmin: "<< (fi.getIsHandedToAdmin() ? "true" : "false") << ",\n"
+                 << "    isReturned: "     << (fi.getIsReturned()      ? "true" : "false") << "\n"
+                 << "  },\n";
+        }
+        file << "];\n\n";
+
+        // --- Stats ---
+        int recovered = 0; for (const LostItem& li  : lostItems)  if (li.getIsRecovered()) recovered++;
+        int returned  = 0; for (const FoundItem& fi : foundItems)  if (fi.getIsReturned())  returned++;
+        auto matches  = findMatches();
+
+        file << "const stats = {\n"
+             << "  totalLost:   " << lostItems.size()  << ",\n"
+             << "  totalFound:  " << foundItems.size() << ",\n"
+             << "  recovered:   " << recovered         << ",\n"
+             << "  returned:    " << returned          << ",\n"
+             << "  matchCount:  " << matches.size()    << "\n"
+             << "};\n\n";
+
+        // --- Matches ---
+        file << "const matches = [\n";
+        for (const MatchResult& m : matches) {
+            const LostItem*  lp = nullptr;
+            const FoundItem* fp = nullptr;
+            for (const LostItem&  li : lostItems)  if (li.getId() == m.lostId)  lp = &li;
+            for (const FoundItem& fi : foundItems)  if (fi.getId() == m.foundId) fp = &fi;
+            if (!lp || !fp) continue;
+
+            file << "  {\n"
+                 << "    strength: '"      << m.strength                         << "',\n"
+                 << "    lostId: "         << m.lostId                           << ",\n"
+                 << "    foundId: "        << m.foundId                          << ",\n"
+                 << "    category: '"      << jsEscape(lp->getCategory())        << "',\n"
+                 << "    lostLocation: '"  << jsEscape(lp->getLocation())        << "',\n"
+                 << "    foundLocation: '" << jsEscape(fp->getLocation())        << "',\n"
+                 << "    lostReporter: '"  << jsEscape(lp->getReporterName())    << "',\n"
+                 << "    foundReporter: '" << jsEscape(fp->getReporterName())    << "',\n"
+                 << "    lostContact: '"   << jsEscape(lp->getContact())         << "',\n"
+                 << "    foundContact: '"  << jsEscape(fp->getContact())         << "',\n"
+                 << "    lostDesc: '"      << jsEscape(lp->getDescription())     << "',\n"
+                 << "    foundDesc: '"     << jsEscape(fp->getDescription())     << "',\n"
+                 << "    lostDate: '"      << jsEscape(lp->getDate())            << "',\n"
+                 << "    foundDate: '"     << jsEscape(fp->getDate())            << "'\n"
+                 << "  },\n";
+        }
+        file << "];\n";
+
+        file.close();
+    }
+
+    void openBrowser() const {
+        writeDataJS();
+        cout << "  Opening dashboard in browser...\n";
+        system("start frontend\\index.html");
     }
 
     bool isEmpty() const { return lostItems.empty() && foundItems.empty(); }
@@ -436,7 +436,7 @@ void drawMenu() {
 //  MAIN
 int main() {
     LostFoundSystem sys;
-    sys.loadFromFile();   // load saved data on startup
+    sys.loadFromFile();   // Loads data.txt on boot
 
     int choice = -1;
     while (choice != 0) {
@@ -461,7 +461,8 @@ int main() {
             case 7: sys.openBrowser();   pause(); break;
             case 0:
                 sys.saveToFile();
-                cout << "\n  Goodbye! Data saved.\n\n";
+                cout << "\n  [OK] Data saved to data.txt.\n";
+                cout << "  Goodbye!\n\n";
                 break;
             default:
                 cout << "  [!] Invalid choice. Enter 0-7.\n";

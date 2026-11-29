@@ -1,0 +1,18 @@
+LOST|1|wallet|parking|23/11/2026|my black wallet lost with some important cards and cash.|Zaki Noorani|03201294154|0
+LOST|3|phone|canteen|26/11/2026|iPhone 13 with matte black cover lost near table 4 during lunch|Hamza Tariq|03001234567|0
+LOST|5|id card|library|27/11/2026|SHU Student ID card (CS-2024-042) in transparent lanyard holder|Ayesha Khan|03335557788|0
+LOST|6|keys|block a|28/11/2026|Set of Honda motorcycle keys with red fabric tag|Bilal Sheikh|03451122334|0
+LOST|9|laptop|library|22/11/2026|Dell 65W USB-C laptop charger left near study carrels|Saad Qureshi|03023344556|1
+FOUND|2|wallet|canteen|25/11/26|found one wallet brown leater with some cash inside|Ali ahmed|031520003232|0|0
+FOUND|4|phone|canteen|26/11/2026|Found black iPhone on cafeteria table handed to admin|Security Guard Aslam|03129876543|1|0
+FOUND|7|bag|sports|27/11/2026|Grey Nike sports backpack left on the football ground bench|Coach Farhan|03214455667|1|0
+FOUND|8|book|lab|28/11/2026|Data Structures & Algorithms textbook with sticky notes|Lab Attendant Noman|03147788990|1|0
+FOUND|10|laptop|library|22/11/2026|Dell power adapter claimed and verified by student owner|Librarian Razia|03019988776|1|1
+LOST|3|phone|canteen|26/11/2026|iPhone 13 with matte black cover lost near table 4 during lunch|Hamza Tariq|03001234567|0
+FOUND|4|phone|canteen|26/11/2026|Found black iPhone on cafeteria table handed to admin|Security Guard Aslam|03129876543|1|0
+LOST|5|id card|library|27/11/2026|SHU Student ID card (CS-2024-042) in transparent lanyard holder|Ayesha Khan|03335557788|0
+LOST|6|keys|block a|28/11/2026|Set of Honda motorcycle keys with red fabric tag|Bilal Sheikh|03451122334|0
+FOUND|7|bag|sports|27/11/2026|Grey Nike sports backpack left on the football ground bench|Coach Farhan|03214455667|1|0
+FOUND|8|book|lab|28/11/2026|Data Structures & Algorithms textbook with sticky notes|Lab Attendant Noman|03147788990|1|0
+LOST|9|laptop|library|22/11/2026|Dell 65W USB-C laptop charger left near study carrels|Saad Qureshi|03023344556|1
+FOUND|10|laptop|library|22/11/2026|Dell power adapter claimed and verified by student owner|Librarian Razia|03019988776|1|1

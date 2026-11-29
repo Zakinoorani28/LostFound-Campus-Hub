@@ -3,56 +3,541 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lost & Found Campus Hub</title>
+    <title>Lost &amp; Found Campus Hub | Salim Habib University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
 
-    <!--
-    data.js is written by C++ after every add/update.
-    It contains: lostItems[], foundItems[], matches[], stats{}
-  -->
+    <!-- data.js is generated & updated by C++ after every terminal operation -->
     <script src="data.js"></script>
   </head>
   <body>
-    <!-- ===== HEADER ===== -->
-    <header>
-      <div class="header-inner">
-        <div class="logo">🏫</div>
-        <div>
-          <h1>Lost &amp; Found Campus Hub</h1>
-          <p>University Management System &mdash; C++ OOP + HTML/CSS/JS</p>
+    <!-- Top Announcement Bar -->
+    <aside class="announcement-bar">
+      <div class="announcement-content">
+        <span class="live-dot"></span>
+        <span class="tag-shu">SALIM HABIB UNIVERSITY</span>
+        <span class="hub-version">Campus Hub v2.4</span>
+        <span class="divider-dot">•</span>
+        <span class="engine-badge">C++ OOP Backend Active</span>
+        <span class="divider-dot">•</span>
+        <span id="currentDate" class="time-display"></span>
+      </div>
+    </aside>
+
+    <!-- Navigation Bar -->
+    <header class="main-header">
+      <div class="header-container">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Lost &amp; Found Hub</div>
+            <div class="brand-subtitle">
+              Automated Campus Asset Recovery &amp; Matching Engine
+            </div>
+          </div>
         </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs" id="navTabs">
+          <button
+            class="nav-tab active"
+            onclick="switchView('kanban')"
+            id="tab-kanban"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="7" height="9"></rect>
+              <rect x="14" y="3" width="7" height="5"></rect>
+              <rect x="14" y="12" width="7" height="9"></rect>
+              <rect x="3" y="16" width="7" height="5"></rect>
+            </svg>
+            Kanban Board
+            <span class="pill-badge" id="badge-kanban-total">0</span>
+          </button>
+          <button
+            class="nav-tab"
+            onclick="switchView('matches')"
+            id="tab-matches"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Match Radar
+            <span class="pill-badge pill-purple" id="badge-matches">0</span>
+          </button>
+          <button class="nav-tab" onclick="switchView('all')" id="tab-all">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            All Records
+            <span class="pill-badge" id="badge-all">0</span>
+          </button>
+          <button
+            class="nav-tab"
+            onclick="switchView('analytics')"
+            id="tab-analytics"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            Leaderboard &amp; Stats
+          </button>
+        </nav>
       </div>
     </header>
 
-    <!-- ===== STATS BAR ===== -->
-    <div class="stats-bar" id="statsBar">
-      <!-- filled by script.js -->
-    </div>
+    <!-- Main Content Wrapper -->
+    <main class="page-container">
+      <!-- KPI Metric Cards Grid -->
+      <section class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card kpi-lost">
+          <div class="kpi-icon-wrap">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-title">Active Lost Reports</div>
+            <div class="kpi-value" id="kpi-lost">0</div>
+            <div class="kpi-meta">
+              <span id="kpi-missing-rate" class="meta-tag red"
+                >Awaiting recovery</span
+              >
+            </div>
+          </div>
+        </div>
 
-    <!-- ===== TABS ===== -->
-    <div class="tabs">
-      <button class="tab active" onclick="showTab('matches')">
-        🔍 Matches
-      </button>
-      <button class="tab" onclick="showTab('lost')">📵 Lost Items</button>
-      <button class="tab" onclick="showTab('found')">📌 Found Items</button>
-      <button class="tab" onclick="showTab('dashboard')">📊 Dashboard</button>
-    </div>
+        <div class="kpi-card kpi-found">
+          <div class="kpi-icon-wrap">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              ></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-title">Vault Found Items</div>
+            <div class="kpi-value" id="kpi-found">0</div>
+            <div class="kpi-meta">
+              <span id="kpi-admin-count" class="meta-tag emerald"
+                >In campus custody</span
+              >
+            </div>
+          </div>
+        </div>
 
-    <!-- ===== MAIN ===== -->
-    <main>
-      <div id="matches" class="tab-content active"></div>
-      <div id="lost" class="tab-content"></div>
-      <div id="found" class="tab-content"></div>
-      <div id="dashboard" class="tab-content"></div>
+        <div class="kpi-card kpi-match">
+          <div class="kpi-icon-wrap">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon
+                points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+              ></polygon>
+            </svg>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-title">Algorithmic Matches</div>
+            <div class="kpi-value" id="kpi-matches">0</div>
+            <div class="kpi-meta">
+              <span class="meta-tag purple"
+                >Category &amp; Location paired</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-recovered">
+          <div class="kpi-icon-wrap">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="kpi-body">
+            <div class="kpi-title">Returned to Owners</div>
+            <div class="kpi-value" id="kpi-returned">0</div>
+            <div class="kpi-meta">
+              <span id="kpi-recovery-rate" class="meta-tag cyan"
+                >0% success rate</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Global Filter & Search Control Panel -->
+      <section class="control-panel">
+        <div class="search-box">
+          <svg
+            class="search-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by item, person, location or description..."
+            oninput="handleSearch()"
+          />
+          <button
+            id="clearSearch"
+            class="clear-btn"
+            onclick="clearSearchInput()"
+            style="display: none"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-select-wrap">
+            <label for="filterCategory">Category:</label>
+            <select id="filterCategory" onchange="handleFilter()">
+              <option value="all">All Categories</option>
+              <option value="wallet">Wallet</option>
+              <option value="phone">Phone / Tech</option>
+              <option value="keys">Keys</option>
+              <option value="bag">Bag / Backpack</option>
+              <option value="book">Books / Notes</option>
+              <option value="id card">Student ID / Cards</option>
+              <option value="watch">Watch / Jewelry</option>
+              <option value="other">Other Items</option>
+            </select>
+          </div>
+
+          <div class="filter-select-wrap">
+            <label for="filterLocation">Location:</label>
+            <select id="filterLocation" onchange="handleFilter()">
+              <option value="all">All Locations</option>
+              <option value="parking">Parking Area</option>
+              <option value="library">Central Library</option>
+              <option value="canteen">Canteen / Cafeteria</option>
+              <option value="block a">Academic Block A</option>
+              <option value="block b">Academic Block B</option>
+              <option value="lab">Computer / Science Lab</option>
+              <option value="sports">Sports Complex</option>
+              <option value="auditorium">Auditorium</option>
+            </select>
+          </div>
+
+          <button class="reset-filter-btn" onclick="resetAllFilters()">
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 1: KANBAN BOARD -->
+      <section id="view-kanban" class="view-panel active">
+        <div class="kanban-header-bar">
+          <h2>Campus Item Recovery Kanban</h2>
+          <p>Live status pipeline updated through C++ controller operations</p>
+        </div>
+
+        <div class="kanban-board">
+          <!-- Column 1: Lost Items -->
+          <div class="kanban-column" id="col-lost">
+            <div class="col-header lost-header">
+              <div class="col-title-group">
+                <span class="col-indicator red-dot"></span>
+                <h3>Lost / Reported</h3>
+              </div>
+              <span class="col-counter" id="cnt-col-lost">0</span>
+            </div>
+            <div class="col-cards-container" id="cards-lost"></div>
+          </div>
+
+          <!-- Column 2: Matches -->
+          <div class="kanban-column" id="col-matches">
+            <div class="col-header match-header">
+              <div class="col-title-group">
+                <span class="col-indicator purple-dot"></span>
+                <h3>Algorithm Pairs</h3>
+              </div>
+              <span class="col-counter purple-cnt" id="cnt-col-matches">0</span>
+            </div>
+            <div class="col-cards-container" id="cards-matches"></div>
+          </div>
+
+          <!-- Column 3: Found Items -->
+          <div class="kanban-column" id="col-found">
+            <div class="col-header found-header">
+              <div class="col-title-group">
+                <span class="col-indicator green-dot"></span>
+                <h3>Found / Vault</h3>
+              </div>
+              <span class="col-counter" id="cnt-col-found">0</span>
+            </div>
+            <div class="col-cards-container" id="cards-found"></div>
+          </div>
+
+          <!-- Column 4: Returned Items -->
+          <div class="kanban-column" id="col-returned">
+            <div class="col-header returned-header">
+              <div class="col-title-group">
+                <span class="col-indicator cyan-dot"></span>
+                <h3>Recovered / Handed Over</h3>
+              </div>
+              <span class="col-counter" id="cnt-col-returned">0</span>
+            </div>
+            <div class="col-cards-container" id="cards-returned"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MATCH RADAR (Side-by-side comparisons) -->
+      <section id="view-matches" class="view-panel">
+        <div class="section-title-wrap">
+          <h2>Match Radar Comparisons</h2>
+          <p>
+            Intelligent category and location cross-referencing computed by C++
+            OOP engine
+          </p>
+        </div>
+        <div id="matchRadarContainer" class="match-radar-list"></div>
+      </section>
+
+      <!-- VIEW 3: ALL RECORDS (Grid/Table) -->
+      <section id="view-all" class="view-panel">
+        <div class="section-title-wrap">
+          <h2>All Central Records</h2>
+          <p>Consolidated repository of all lost and found item entries</p>
+        </div>
+        <div id="allRecordsGrid" class="cards-grid"></div>
+      </section>
+
+      <!-- VIEW 4: ANALYTICS & LEADERBOARD -->
+      <section id="view-analytics" class="view-panel">
+        <div class="section-title-wrap">
+          <h2>Campus Loss Hotspots &amp; Leaderboards</h2>
+          <p>Insights generated from reported records</p>
+        </div>
+
+        <div class="analytics-grid">
+          <!-- Hotspots Leaderboard -->
+          <div class="analytics-card">
+            <div class="card-title">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Campus Location Hotspots
+            </div>
+            <div id="hotspotsList" class="leaderboard-list"></div>
+          </div>
+
+          <!-- Category Leaderboard -->
+          <div class="analytics-card">
+            <div class="card-title">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              Top Reported Item Categories
+            </div>
+            <div id="categoriesList" class="leaderboard-list"></div>
+          </div>
+
+          <!-- Resolution Summary -->
+          <div class="analytics-card">
+            <div class="card-title">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 14 14"></polyline>
+              </svg>
+              System Health &amp; Activity Log
+            </div>
+            <div id="activityLog" class="activity-feed"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      &copy; 2024 Lost &amp; Found Campus Hub &mdash; Backend: C++ OOP &mdash;
-      Frontend: HTML / CSS / JS
+    <!-- Item Detail Modal Popup -->
+    <div
+      id="itemModal"
+      class="modal-backdrop"
+      onclick="closeModalOnBackdrop(event)"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <div id="modalTypeBadge" class="type-pill"></div>
+          <button class="modal-close-btn" onclick="closeModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <div class="modal-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Location</span>
+              <span id="modalLocation" class="meta-value"></span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Date Reported</span>
+              <span id="modalDate" class="meta-value"></span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Reported By</span>
+              <span id="modalReporter" class="meta-value"></span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Contact</span>
+              <div class="contact-with-copy">
+                <span id="modalContact" class="meta-value"></span>
+                <button class="copy-pill-btn" onclick="copyContact()">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="modal-desc-box">
+            <span class="meta-label">Description</span>
+            <p id="modalDesc"></p>
+          </div>
+          <div class="modal-footer-state" id="modalStateBanner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-popup"></div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-container">
+        <div>
+          <strong
+            >Salim Habib University (SHU) &bull; Lost &amp; Found Campus
+            Hub</strong
+          >
+          <p>
+            Object-Oriented Programming (CS-201) Semester Project &bull; 100%
+            C++ Backend Engine with Static UI Bridge
+          </p>
+        </div>
+        <div class="credits">
+          <span>C++17</span>
+          <span>STL Vectors</span>
+          <span>File I/O (data.txt)</span>
+        </div>
+      </div>
     </footer>
 
-    <!-- script.js reads data.js variables and renders everything -->
     <script src="script.js"></script>
   </body>
 </html>
